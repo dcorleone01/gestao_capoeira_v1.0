@@ -1,0 +1,159 @@
+:root {
+    --bg-app: #0f172a;          /* Fundo geral (Azul escuro ardósia) */
+    --bg-card: #1e293b;         /* Fundo dos cartões e menus */
+    --bg-input: #334155;        /* Fundo dos campos de texto */
+    --text-main: #f8fafc;       /* Texto principal (Branco suave) */
+    --text-muted: #94a3b8;      /* Texto secundário/ícones */
+    --primary: #3b82f6;         /* Azul destaque */
+    --primary-light: #1e3a8a;   /* Azul para itens ativos/hover */
+    --border-color: #334155;    /* Bordas sutis */
+    --sidebar-width: 260px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', sans-serif; background-color: var(--bg-app); color: var(--text-main); display: flex; min-height: 100vh; }
+
+/* --- MENU LATERAL (SIDEBAR) --- */
+.sidebar {
+    width: var(--sidebar-width);
+    background-color: var(--bg-card);
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0; bottom: 0; left: 0;
+    z-index: 100;
+}
+.sidebar-brand {
+    padding: 24px; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid var(--border-color);
+}
+.sidebar-brand i { color: #f59e0b; }
+.sidebar-menu { padding: 24px 16px; flex: 1; }
+.menu-category { font-size: 12px; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.menu-list { list-style: none; padding-left: 8px; }
+.menu-item { margin-bottom: 4px; }
+.menu-link { display: flex; align-items: center; gap: 12px; padding: 10px 12px; color: var(--text-main); text-decoration: none; font-size: 14px; font-weight: 500; border-radius: 8px; transition: all 0.2s; }
+.menu-link:hover, .menu-link.active { background-color: var(--primary-light); color: #fff; }
+.menu-link i { width: 18px; font-size: 16px; color: var(--text-muted); }
+.menu-link:hover i, .menu-link.active i { color: #fff; }
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.main-content { margin-left: var(--sidebar-width); flex: 1; display: flex; flex-direction: column; }
+
+.topbar { background-color: var(--bg-card); border-bottom: 1px solid var(--border-color); padding: 16px 40px; display: flex; justify-content: flex-end; align-items: center; }
+.user-menu { display: flex; align-items: center; gap: 20px; font-size: 14px; }
+.badge-nivel { background-color: #1e3a8a; color: #60a5fa; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; text-transform: uppercase; }
+.logout-btn { background: none; border: none; color: #f87171; font-weight: 500; cursor: pointer; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+
+/* Ajustado para 1200px para melhor aproveitamento proporcional em telas widescreen */
+.container-fluid { padding: 40px; max-width: 1200px; width: 100%; margin: 0 auto; }
+
+/* Grid de Cards do Dashboard */
+.grid-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; margin-bottom: 40px; }
+.card-stat { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 24px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); }
+.card-stat .info h3 { color: var(--text-muted); font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+.card-stat .info p { font-size: 32px; font-weight: 700; }
+.card-stat .icon-box { width: 56px; height: 56px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; }
+.icon-blue { background-color: #1e3a8a; color: #60a5fa; }
+.icon-amber { background-color: #7c2d12; color: #fbbf24; }
+.icon-green { background-color: #064e3b; color: #34d399; }
+
+.page-header { margin-bottom: 32px; }
+.page-header h1 { font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+.page-header p { color: var(--text-muted); font-size: 15px; }
+
+/* --- FORMULÁRIO E BLOCOS --- */
+.form-section { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 28px; margin-bottom: 24px; box-shadow: 0 4px 6px -1px rgba(0,0,0,0.2); }
+.section-title { font-size: 16px; font-weight: 600; margin-bottom: 20px; color: #60a5fa; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; }
+
+/* Grid Alinhado */
+.form-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; width: 100%; }
+.form-grid .form-group { margin-bottom: 0; } /* O gap do grid já gerencia o espaçamento */
+
+/* Mapeamento de Colunas do Grid */
+.col-12 { grid-column: span 12; }
+.col-9  { grid-column: span 9; }
+.col-8  { grid-column: span 8; }
+.col-6  { grid-column: span 6; }
+.col-5  { grid-column: span 5; }
+.col-4  { grid-column: span 4; }
+.col-3  { grid-column: span 3; }
+.col-2  { grid-column: span 2; }
+
+.form-group { display: flex; flex-direction: column; }
+.form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: var(--text-main); }
+
+.form-control { 
+    width: 100%; padding: 10px 14px; border: 1px solid var(--border-color); border-radius: 8px; 
+    font-family: inherit; font-size: 14px; outline: none; transition: all 0.2s; 
+    background-color: var(--bg-input); color: var(--text-main); box-sizing: border-box;
+}
+.form-control:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3); }
+
+input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); cursor: pointer; }
+textarea.form-control { resize: vertical; min-height: 80px; }
+
+.error-box { background-color: #7f1d1d; color: #fca5a5; padding: 14px; border-radius: 8px; margin-bottom: 24px; font-size: 14px; border: 1px solid #b91c1c; }
+
+.form-actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; border-top: 1px solid var(--border-color); padding-top: 20px; }
+.btn { padding: 12px 24px; border-radius: 8px; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; gap: 8px; border: none; }
+
+.btn-secondary { background-color: #334155; border: 1px solid var(--border-color); color: var(--text-main); text-decoration: none; }
+.btn-secondary:hover { background-color: #475569; }
+.btn-primary, .btn-submit { background-color: var(--primary); color: white; border: none; }
+.btn-primary:hover, .btn-submit:hover { background-color: #2563eb; }
+.btn-submit { width: 100%; padding: 12px; font-size: 16px; margin-top: 10px; justify-content: center; }
+
+/* --- RESPONSIVIDADE PARA DISPOSITIVOS MÓVEIS --- */
+@media (max-width: 768px) {
+    .main-content { margin-left: 0; }
+    .sidebar { display: none; } /* Oculta a barra lateral em telas pequenas */
+    .container-fluid { padding: 20px; }
+    .form-grid .col-2, .form-grid .col-3, .form-grid .col-4, .form-grid .col-5, .form-grid .col-6, .form-grid .col-8, .form-grid .col-9 {
+        grid-column: span 12; /* Faz com que todos os campos fiquem empilhados verticalmente no celular */
+    }
+    .form-actions { flex-direction: column-reverse; }
+    .form-actions .btn { width: 100%; justify-content: center; }
+}
+
+/* --- ESTILIZAÇÃO COMPLETA DA TELA DE LOGIN --- */
+.login-body {
+    background: linear-gradient(rgba(15, 23, 42, 0.85), rgba(15, 23, 42, 0.85)), 
+                url('/images/fundo_login.png') no-repeat center center fixed;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.login-card {
+    background: rgba(30, 41, 59, 0.95); /* Fundo do card ligeiramente transparente */
+    border: 1px solid rgba(51, 65, 85, 0.5);
+    border-radius: 16px;
+    padding: 40px 32px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 10px 10px -5px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px); /* Efeito de vidro fosco moderno */
+}
+
+.login-card h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    text-align: center;
+    color: var(--text-main);
+}
+
+.login-card p {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin-bottom: 32px;
+    text-align: center;
+}
